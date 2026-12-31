@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تولدت مبارک نیلوفر جان | ۱۱ دی</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Vazirmatn & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F0',
+            paperDark: '#F2EAE0',
+            burgundy: '#7A2E3A',
+            burgundyDark: '#5D202A',
+            gold: '#C69C53',
+            goldLight: '#DFBE82',
+            ink: '#2B2927',
+            inkSoft: '#5C5752',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+            serif: ['Amiri', 'Vazirmatn', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. BASE, RTL & PAPER TEXTURE
+       ========================================================================= */
+    html, body {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      max-width: 100%;
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: #2B2927;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-image:
+        radial-gradient(rgba(198, 156, 83, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(122, 46, 58, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Subtle Fabriano paper grain overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    /* Background Snow & Confetti Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* =========================================================================
+       2. WELCOME OVERLAY & WAX SEAL
+       ========================================================================= */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #9E414F 0%, #7A2E3A 55%, #541B24 100%);
+      box-shadow:
+        0 10px 25px rgba(122, 46, 58, 0.35),
+        inset 0 2px 4px rgba(255, 235, 220, 0.35),
+        inset 0 -4px 8px rgba(40, 10, 15, 0.45);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 14px 30px rgba(122, 46, 58, 0.45),
+        0 0 20px rgba(198, 156, 83, 0.4),
+        inset 0 2px 4px rgba(255, 235, 220, 0.45);
+    }
+
+    .wax-seal:active {
+      transform: scale(0.97);
+    }
+
+    .gift-float {
+      animation: giftBob 3s ease-in-out infinite;
+    }
+
+    @keyframes giftBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    #welcome-overlay {
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    }
+
+    #welcome-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       3. INTERACTIVE BIRTHDAY CAKE CANDLES
+       ========================================================================= */
+    .candle-group {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flicker 1.35s infinite ease-in-out alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame.delay-1 { animation-delay: 0.2s; }
+    .candle-flame.delay-2 { animation-delay: 0.45s; }
+    .candle-flame.delay-3 { animation-delay: 0.7s; }
+    .candle-flame.delay-4 { animation-delay: 0.35s; }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2.5deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 0.94) rotate(2.5deg); opacity: 1; }
+      100% { transform: scale(0.95, 1.07) rotate(-1.5deg); opacity: 0.9; }
+    }
+
+    .candle-group.is-out .candle-flame {
+      opacity: 0 !important;
+      transform: scale(0.15) translateY(-4px) !important;
+      animation: none !important;
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      pointer-events: none;
+    }
+
+    .smoke-active {
+      animation: riseSmoke 1.7s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      25% { opacity: 0.65; transform: translateY(-8px) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(1.8); }
+    }
+
+    /* =========================================================================
+       4. PORTRAIT GALLERY FRAME
+       ========================================================================= */
+    .gallery-frame {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F7F1E8 100%);
+      box-shadow:
+        0 20px 50px rgba(43, 41, 39, 0.12),
+        0 4px 12px rgba(43, 41, 39, 0.06),
+        inset 0 0 0 1px rgba(198, 156, 83, 0.35);
+    }
+
+    .portrait-reveal {
+      opacity: 0;
+      filter: blur(5px);
+      transform: translateY(16px) scale(0.985);
+      transition: opacity 1s ease, filter 1s ease, transform 1s ease;
+    }
+
+    .portrait-reveal.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+
+    /* =========================================================================
+       5. 3D FLIP CARDS (SAFARI & CHROME SAFE)
+       ========================================================================= */
+    .flip-card {
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 224px;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      transform: translateZ(1px);
+      -webkit-transform: translateZ(1px);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+    }
+
+    /* =========================================================================
+       6. STATIONERY LETTER
+       ========================================================================= */
+    .letter-paper {
+      background-color: #FFFDF9;
+      background-image: linear-gradient(to bottom, transparent 35px, rgba(198, 156, 83, 0.16) 36px);
+      background-size: 100% 36px;
+      box-shadow:
+        0 18px 40px rgba(43, 41, 39, 0.08),
+        0 1px 3px rgba(43, 41, 39, 0.06);
+    }
+
+    /* Scroll Fade-in Utility */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       7. COSMIC SPACE HOLOGRAM FINALE
+       ========================================================================= */
+    .cosmic-stage {
+      --holo-primary: #38bdf8;
+      --holo-secondary: #818cf8;
+      --holo-glow: rgba(56, 189, 248, 0.45);
+      --holo-beam: rgba(56, 189, 248, 0.24);
+      background: radial-gradient(ellipse at 50% 20%, #131b3a 0%, #090d1f 55%, #040611 100%);
+      box-shadow:
+        0 28px 70px rgba(4, 6, 17, 0.42),
+        inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .cosmic-stage[data-mode="nebula"] {
+      --holo-primary: #c084fc;
+      --holo-secondary: #f472b6;
+      --holo-glow: rgba(192, 132, 252, 0.48);
+      --holo-beam: rgba(192, 132, 252, 0.25);
+      background: radial-gradient(ellipse at 50% 20%, #27123d 0%, #120821 55%, #06030d 100%);
+    }
+
+    .cosmic-stage[data-mode="starlight"] {
+      --holo-primary: #fde68a;
+      --holo-secondary: #93c5fd;
+      --holo-glow: rgba(253, 230, 138, 0.42);
+      --holo-beam: rgba(147, 197, 253, 0.2);
+      background: radial-gradient(ellipse at 50% 20%, #172038 0%, #0b1021 55%, #050712 100%);
+    }
+
+    /* Allow vertical scrolling on mobile without blocking */
+    .holo-viewport {
+      perspective: 1100px;
+      touch-action: pan-y;
+    }
+
+    .holo-tilt-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, opacity 0.7s ease, filter 0.7s ease;
+      will-change: transform;
+    }
+
+    .holo-levitate {
+      animation: holoFloat 4.6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Volumetric Projector Light Beam */
+    .holo-beam {
+      background: linear-gradient(
+        to top,
+        var(--holo-glow) 0%,
+        var(--holo-beam) 42%,
+        transparent 100%
+      );
+      clip-path: polygon(34% 100%, 66% 100%, 96% 0%, 4% 0%);
+      filter: blur(8px);
+      transform-origin: bottom center;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Rotating 3D Orbital Rings */
+    .orbital-ring {
+      border: 1.5px solid var(--holo-primary);
+      box-shadow: 0 0 14px var(--holo-glow), inset 0 0 10px var(--holo-glow);
+      border-radius: 9999px;
+      pointer-events: none;
+      transition: opacity 0.6s ease, border-color 0.5s ease;
+    }
+
+    .orbital-ring-1 {
+      animation: spinOrbit1 14s linear infinite;
+    }
+
+    .orbital-ring-2 {
+      border-style: dashed;
+      border-color: var(--holo-secondary);
+      animation: spinOrbit2 20s linear infinite;
+    }
+
+    @keyframes spinOrbit1 {
+      0% { transform: translate(-50%, -50%) rotateX(72deg) rotateY(12deg) rotateZ(0deg); }
+      100% { transform: translate(-50%, -50%) rotateX(72deg) rotateY(12deg) rotateZ(360deg); }
+    }
+
+    @keyframes spinOrbit2 {
+      0% { transform: translate(-50%, -50%) rotateX(68deg) rotateY(-18deg) rotateZ(360deg); }
+      100% { transform: translate(-50%, -50%) rotateX(68deg) rotateY(-18deg) rotateZ(0deg); }
+    }
+
+    /* Hologram Image Frame & Modes */
+    .holo-frame {
+      box-shadow:
+        0 0 28px var(--holo-glow),
+        0 0 60px rgba(0, 0, 0, 0.45),
+        inset 0 0 18px var(--holo-glow);
+      border: 1.5px solid var(--holo-primary);
+      transition: all 0.55s ease;
+    }
+
+    .holo-img {
+      object-fit: cover;
+      object-position: center 20%;
+      transition: filter 0.6s ease, opacity 0.6s ease;
+    }
+
+    .cosmic-stage[data-mode="cyan"] .holo-img {
+      filter: saturate(0.45) contrast(1.12) brightness(1.06) hue-rotate(155deg) drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+      opacity: 0.92;
+    }
+
+    .cosmic-stage[data-mode="nebula"] .holo-img {
+      filter: saturate(1.15) contrast(1.08) brightness(1.04) hue-rotate(255deg) drop-shadow(0 0 10px rgba(192, 132, 252, 0.55));
+      opacity: 0.94;
+    }
+
+    .cosmic-stage[data-mode="starlight"] .holo-img {
+      filter: saturate(1.1) contrast(1.04) brightness(1.05) drop-shadow(0 0 12px rgba(253, 230, 138, 0.4));
+      opacity: 0.98;
+    }
+
+    .holo-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(56, 189, 248, 0.11) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      pointer-events: none;
+    }
+
+    .cosmic-stage[data-mode="starlight"] .holo-scanlines {
+      opacity: 0.32;
+    }
+
+    .holo-sweep {
+      background: linear-gradient(180deg, transparent 0%, var(--holo-glow) 50%, transparent 100%);
+      height: 32%;
+      animation: holoSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes holoSweep {
+      0% { transform: translateY(-130%); opacity: 0; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.65; }
+      100% { transform: translateY(360%); opacity: 0; }
+    }
+
+    /* Futuristic Metallic Projector Base */
+    .projector-base {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 45%, #0f172a 100%);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25),
+        0 0 24px var(--holo-glow);
+      transition: box-shadow 0.5s ease;
+    }
+
+    .projector-lens {
+      background: radial-gradient(circle, #ffffff 0%, var(--holo-primary) 45%, transparent 78%);
+      box-shadow: 0 0 22px var(--holo-primary);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Powered-Off State */
+    .cosmic-stage.projector-off .holo-tilt-wrapper {
+      opacity: 0;
+      transform: scale(0.75) translateY(45px) !important;
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .cosmic-stage.projector-off .holo-beam {
+      opacity: 0;
+      transform: scaleY(0.05);
+    }
+
+    .cosmic-stage.projector-off .orbital-ring {
+      opacity: 0;
+    }
+
+    .cosmic-stage.projector-off .projector-lens {
+      opacity: 0.15;
+      transform: scale(0.7);
+    }
+
+    .cosmic-stage.projector-off .projector-base {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.12);
+    }
+
+    .holo-mode-btn.active-mode {
+      background-color: var(--holo-primary);
+      color: #060914;
+      border-color: transparent;
+      box-shadow: 0 0 18px var(--holo-glow);
+    }
+  </style>
+</head>
+
+<body class="paper-grain antialiased selection:bg-burgundy/20 selection:text-burgundy">
+  <!-- Ambient Falling Snowflakes & Celebratory Confetti Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Floating Audio Toggle Button (Top-Left Corner) -->
+  <button
+    id="audio-toggle"
+    type="button"
+    aria-label="پخش یا قطع ملودی تولد"
+    class="fixed top-4 left-4 z-40 hidden items-center gap-2 rounded-full bg-white/90 backdrop-blur-md border border-gold/45 px-3.5 py-2 text-xs sm:text-sm font-medium text-ink shadow-lg hover:border-burgundy/50 transition-all active:scale-95"
+  >
+    <span id="audio-icon" class="text-burgundy text-base">🔊</span>
+    <span id="audio-label">قطع ملودی</span>
+  </button>
+
+  <!-- 1. WELCOME / GIFT OPENING OVERLAY -->
+  <div
+    id="welcome-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-paper/95 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-[#FFFDF9] border border-gold/40 p-7 sm:p-10 text-center shadow-2xl">
+      <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold/25"></div>
+
+      <!-- 11 Dey Emblem -->
+      <div class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full bg-burgundy/10 border border-burgundy/20 px-4 py-1.5 text-burgundy text-sm font-medium">
+        <span>❄️</span>
+        <span>۱۱ دی</span>
+        <span>❄️</span>
+      </div>
+
+      <!-- Animated Gift Box Icon -->
+      <div class="gift-float mx-auto mb-4 w-16 h-16 rounded-2xl bg-burgundy/10 border border-gold/40 flex items-center justify-center text-3xl shadow-inner">
+        🎁
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-relaxed mb-3">
+        یک هدیه کوچک برای
+        <span class="text-burgundy">نیلوفر عزیز</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-inkSoft leading-7 mb-8">
+        توی این روز قشنگ زمستونی، یک یادگاری اختصاصی برای ۱۱ دی برات آماده کردم...
+      </p>
+
+      <button
+        id="open-gift-btn"
+        type="button"
+        class="wax-seal relative mx-auto inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-paper font-medium text-base tracking-wide border border-goldLight/50"
+      >
+        <span>باز کردن هدیه تولد</span>
+        <span class="text-goldLight text-lg">✦</span>
+      </button>
+
+      <p class="mt-5 text-xs text-inkSoft/75">
+        برای تجربه بهتر، صدای گوشیت رو کمی باز بذار
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="main-content" class="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 pt-14 pb-16 space-y-20 sm:space-y-28">
+
+    <!-- 2. HERO SECTION & INTERACTIVE BIRTHDAY CAKE -->
+    <section class="text-center pt-4 sm:pt-6 fade-section is-visible">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/85 border border-gold/35 px-4 py-1.5 text-xs sm:text-sm text-burgundy shadow-sm mb-5">
+        <span>✨</span>
+        <span>۱۱ دی • شروع یک فصل تازه و قشنگ</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold text-ink leading-tight mb-4">
+        تولدت مبارک <span class="text-burgundy">نیلوفر جان</span>
+      </h1>
+
+      <p class="mx-auto max-w-lg text-sm sm:text-base text-inkSoft leading-8 mb-9">
+        امروز روز توئه؛ همون روزی که زمستون با اومدنت قشنگ‌تر و گرم‌تر شد.
+      </p>
+
+      <!-- Interactive Birthday Cake Card -->
+      <div class="mx-auto max-w-md rounded-3xl bg-white/80 backdrop-blur-sm border border-gold/35 p-5 sm:p-8 shadow-lg">
+        <p class="text-xs text-inkSoft mb-2">
+          می‌تونی روی هر شمع جداگانه بزنی یا همه رو با هم فوت کنی
+        </p>
+
+        <div class="mx-auto w-full max-w-[260px] sm:max-w-[290px] select-none">
+          <!-- Custom Layered SVG Birthday Cake with 5 Interactive Candles -->
+          <svg viewBox="0 0 260 205" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="کیک تولد تعاملی با پنج شمع">
+            <!-- Plate -->
+            <ellipse cx="130" cy="186" rx="102" ry="11" fill="#E8DFD3" />
+            <ellipse cx="130" cy="183" rx="94" ry="8" fill="#FFFDF9" stroke="#C69C53" stroke-width="1.2" />
+
+            <!-- Cake Lower Layer -->
+            <rect x="52" y="128" width="156" height="52" rx="12" fill="#F4E6D8" stroke="#D9C3AC" stroke-width="1.5" />
+            <path d="M53 154 H207" stroke="#7A2E3A" stroke-width="3.5" opacity="0.7" />
+
+            <!-- Cake Upper Layer -->
+            <rect x="68" y="96" width="124" height="36" rx="10" fill="#F8EEE3" stroke="#D9C3AC" stroke-width="1.4" />
+
+            <!-- Cream Frosting Drips -->
+            <path
+              d="M68 104 C68 95 75 92 86 92 H174 C185 92 192 95 192 104 V109 C185 114 178 114 172 107 C166 115 156 116 150 108 C142 117 132 116 126 107 C118 116 108 115 102 108 C94 115 84 114 78 107 C74 111 70 111 68 109 Z"
+              fill="#FFFDF9"
+              stroke="#E5D5C3"
+              stroke-width="1.2"
+            />
+
+            <!-- Golden Pearls -->
+            <circle cx="88" cy="101" r="2.4" fill="#C69C53" />
+            <circle cx="110" cy="103" r="2.4" fill="#C69C53" />
+            <circle cx="130" cy="103" r="2.4" fill="#C69C53" />
+            <circle cx="150" cy="103" r="2.4" fill="#C69C53" />
+            <circle cx="172" cy="101" r="2.4" fill="#C69C53" />
+
+            <!-- Candle 1 -->
+            <g class="candle-group" data-candle="0" role="button" tabindex="0" aria-label="فوت کردن شمع اول">
+              <rect x="76" y="42" width="16" height="52" fill="transparent" />
+              <rect x="80" y="60" width="8" height="33" rx="2.5" fill="#7A2E3A" />
+              <line x1="84" y1="60" x2="84" y2="55" stroke="#2B2927" stroke-width="1.4" />
+              <g class="candle-flame">
+                <path d="M84 37 C89 45 89 53 84 55 C79 53 79 45 84 37 Z" fill="#F2B84B" />
+                <path d="M84 43 C86.5 48 86.5 52 84 54 C81.5 52 81.5 48 84 43 Z" fill="#FFF3C4" />
+              </g>
+              <circle class="smoke-puff" cx="84" cy="50" r="3.8" fill="#A8A29E" />
+            </g>
+
+            <!-- Candle 2 -->
+            <g class="candle-group" data-candle="1" role="button" tabindex="0" aria-label="فوت کردن شمع دوم">
+              <rect x="99" y="38" width="16" height="56" fill="transparent" />
+              <rect x="103" y="55" width="8" height="38" rx="2.5" fill="#C69C53" />
+              <line x1="107" y1="55" x2="107" y2="50" stroke="#2B2927" stroke-width="1.4" />
+              <g class="candle-flame delay-1">
+                <path d="M107 32 C112 40 112 48 107 50 C102 48 102 40 107 32 Z" fill="#F2B84B" />
+                <path d="M107 38 C109.5 43 109.5 47 107 49 C104.5 47 104.5 43 107 38 Z" fill="#FFF3C4" />
+              </g>
+              <circle class="smoke-puff" cx="107" cy="45" r="4" fill="#A8A29E" />
+            </g>
+
+            <!-- Candle 3 (Center) -->
+            <g class="candle-group" data-candle="2" role="button" tabindex="0" aria-label="فوت کردن شمع سوم">
+              <rect x="122" y="33" width="16" height="61" fill="transparent" />
+              <rect x="126" y="50" width="8" height="43" rx="2.5" fill="#7A2E3A" />
+              <line x1="130" y1="50" x2="130" y2="45" stroke="#2B2927" stroke-width="1.4" />
+              <g class="candle-flame delay-2">
+                <path d="M130 26 C135.5 35 135.5 43 130 45 C124.5 43 124.5 35 130 26 Z" fill="#F2B84B" />
+                <path d="M130 33 C132.5 38 132.5 42 130 44 C127.5 42 127.5 38 130 33 Z" fill="#FFF3C4" />
+              </g>
+              <circle class="smoke-puff" cx="130" cy="40" r="4.2" fill="#A8A29E" />
+            </g>
+
+            <!-- Candle 4 -->
+            <g class="candle-group" data-candle="3" role="button" tabindex="0" aria-label="فوت کردن شمع چهارم">
+              <rect x="145" y="38" width="16" height="56" fill="transparent" />
+              <rect x="149" y="55" width="8" height="38" rx="2.5" fill="#C69C53" />
+              <line x1="153" y1="55" x2="153" y2="50" stroke="#2B2927" stroke-width="1.4" />
+              <g class="candle-flame delay-3">
+                <path d="M153 32 C158 40 158 48 153 50 C148 48 148 40 153 32 Z" fill="#F2B84B" />
+                <path d="M153 38 C155.5 43 155.5 47 153 49 C150.5 47 150.5 43 153 38 Z" fill="#FFF3C4" />
+              </g>
+              <circle class="smoke-puff" cx="153" cy="45" r="4" fill="#A8A29E" />
+            </g>
+
+            <!-- Candle 5 -->
+            <g class="candle-group" data-candle="4" role="button" tabindex="0" aria-label="فوت کردن شمع پنجم">
+              <rect x="168" y="42" width="16" height="52" fill="transparent" />
+              <rect x="172" y="60" width="8" height="33" rx="2.5" fill="#7A2E3A" />
+              <line x1="176" y1="60" x2="176" y2="55" stroke="#2B2927" stroke-width="1.4" />
+              <g class="candle-flame delay-4">
+                <path d="M176 37 C181 45 181 53 176 55 C171 53 171 45 176 37 Z" fill="#F2B84B" />
+                <path d="M176 43 C178.5 48 178.5 52 176 54 C173.5 52 173.5 48 176 43 Z" fill="#FFF3C4" />
+              </g>
+              <circle class="smoke-puff" cx="176" cy="50" r="3.8" fill="#A8A29E" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Cake Action Buttons -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            id="blow-all-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-sm font-medium text-paper shadow-md hover:bg-burgundyDark transition-all active:scale-95"
+          >
+            <span>فوت کردن همه شمع‌ها</span>
+            <span>🎂</span>
+          </button>
+
+          <button
+            id="relight-btn"
+            type="button"
+            class="hidden items-center justify-center gap-2 rounded-full border border-gold/60 bg-white px-5 py-2.5 text-sm font-medium text-ink shadow-sm hover:border-burgundy/50 transition-all active:scale-95"
+          >
+            <span>روشن کردن دوباره شمع‌ها</span>
+            <span>✨</span>
+          </button>
+        </div>
+
+        <p
+          id="wish-message"
+          class="mt-4 min-h-[28px] text-sm sm:text-base font-medium text-burgundy opacity-0 transition-opacity duration-700"
+        >
+          آرزوهای قشنگت یکی‌یکی برآورده بشن نیلوفر جان ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PENCIL SKETCH PORTRAIT SECTION -->
+    <section class="fade-section">
+      <div class="text-center mb-8">
+        <span class="text-xs tracking-widest text-gold font-semibold">پرتره هنری</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
+          پرتره سیاه‌قلم نیلوفر
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-md">
+        <!-- Museum-style Textured Paper Frame -->
+        <div class="gallery-frame portrait-reveal rounded-3xl p-4 sm:p-6">
+          <div class="rounded-2xl border border-gold/45 p-2.5 sm:p-3.5 bg-[#FCF9F4] shadow-inner">
+            <div class="relative overflow-hidden rounded-xl bg-paperDark">
+              <img
+                id="portrait-img"
+                src="1000029676_2.png"
+                alt="پرتره سیاه‌قلم نیلوفر"
+                style="width: 100%; height: auto; display: block;"
+                class="transition-transform duration-700 hover:scale-[1.015]"
+              />
+              <!-- Graceful Fallback if file is not present in isolated preview -->
+              <div
+                id="portrait-fallback"
+                class="hidden flex-col items-center justify-center text-center p-8 sm:p-10 min-h-[340px] bg-[#F5EFE6] text-inkSoft"
+              >
+                <span class="text-4xl mb-3">🎨</span>
+                <p class="font-serif text-xl font-bold text-ink mb-2">پرتره سیاه‌قلم نیلوفر</p>
+                <p class="text-xs sm:text-sm leading-6 max-w-xs">
+                  برای نمایش تصویر، فایل <span dir="ltr" class="font-mono font-semibold text-burgundy">1000029676_2.png</span> را کنار فایل HTML در یک پوشه قرار دهید.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exact Caption Required -->
+          <div class="mt-5 text-center px-2">
+            <p class="font-serif text-lg sm:text-xl text-ink leading-relaxed">
+              چهره‌ای که همیشه لبخند میاره
+            </p>
+            <div class="mx-auto mt-3 h-px w-16 bg-gold/50"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE 3D FLIP CARDS (EXACTLY 3 CARDS) -->
+    <section class="fade-section">
+      <div class="text-center mb-8">
+        <span class="text-xs tracking-widest text-gold font-semibold">یادداشت‌های کوچک</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
+          چند دلیل ساده برای دوست داشتنت
+        </h2>
+        <p class="text-xs sm:text-sm text-inkSoft mt-2">
+          روی هر کارت بزن تا یادداشت پشتش باز بشه
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-md mx-auto md:max-w-none">
+        <!-- Card 1 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="کارت اول: لبخند و نگاهت">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#FFFDF9] border border-gold/40 shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <span class="w-10 h-10 rounded-full bg-burgundy/10 text-burgundy font-serif text-lg font-bold flex items-center justify-center mb-3">۱</span>
+              <h3 class="font-serif text-xl font-bold text-ink">لبخند و نگاهت</h3>
+              <span class="mt-3 text-xs text-gold">لمس کن ✦</span>
+            </div>
+            <div class="flip-face flip-back bg-burgundy text-paper p-6 flex flex-col items-center justify-center text-center shadow-lg border border-goldLight/40">
+              <p class="text-sm leading-7">
+                حتی توی شلوغ‌ترین و خسته‌ترین روزها، دیدن لبخند و برق نگاه تو همه‌چیز رو برام آروم و قشنگ می‌کنه.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="کارت دوم: آرامش و مهربونیت">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#FFFDF9] border border-gold/40 shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <span class="w-10 h-10 rounded-full bg-burgundy/10 text-burgundy font-serif text-lg font-bold flex items-center justify-center mb-3">۲</span>
+              <h3 class="font-serif text-xl font-bold text-ink">آرامش و مهربونیت</h3>
+              <span class="mt-3 text-xs text-gold">لمس کن ✦</span>
+            </div>
+            <div class="flip-face flip-back bg-burgundy text-paper p-6 flex flex-col items-center justify-center text-center shadow-lg border border-goldLight/40">
+              <p class="text-sm leading-7">
+                قلب مهربون و حوصله‌ای که برای آدم‌های اطرافت داری، تو رو از هر کسی که می‌شناسم خاص‌تر و دوست‌داشتنی‌تر می‌کنه.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card" role="button" tabindex="0" aria-label="کارت سوم: حالِ خوبِ بودنت">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#FFFDF9] border border-gold/40 shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <span class="w-10 h-10 rounded-full bg-burgundy/10 text-burgundy font-serif text-lg font-bold flex items-center justify-center mb-3">۳</span>
+              <h3 class="font-serif text-xl font-bold text-ink">حالِ خوبِ بودنت</h3>
+              <span class="mt-3 text-xs text-gold">لمس کن ✦</span>
+            </div>
+            <div class="flip-face flip-back bg-burgundy text-paper p-6 flex flex-col items-center justify-center text-center shadow-lg border border-goldLight/40">
+              <p class="text-sm leading-7">
+                بی‌تکلف، صمیمی و پر از انرژی خوب؛ کنار تو بودن حسِ بودن توی امن‌ترین و قشنگ‌ترین جای دنیاست.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HEARTFELT BIRTHDAY LETTER -->
+    <section class="fade-section">
+      <div class="text-center mb-8">
+        <span class="text-xs tracking-widest text-gold font-semibold">از ته دل</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
+          نامه تولد
+        </h2>
+      </div>
+
+      <article class="letter-paper relative rounded-3xl border border-gold/40 p-7 sm:p-12">
+        <p class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-6">
+          نیلوفر عزیزم،
+        </p>
+
+        <div class="space-y-4 text-sm sm:text-base text-ink leading-9">
+          <p>
+            ۱۱ دی برای من فقط یک تاریخ توی تقویم یا شروع یک سال تازه نیست؛ روزیه که یکی از قشنگ‌ترین آدم‌های زندگیم به دنیا اومده.
+          </p>
+          <p>
+            مرسی که با بودنت، با لبخندت و با دل مهربونت، روزهای معمولی رو تبدیل به لحظه‌هایی می‌کنی که همیشه دوست دارم به یاد بیارم. امیدوارم توی این سال جدید از زندگیت، هر چی آرامش، شادی و اتفاق قشنگه سهم تو باشه و همیشه همین‌قدر بدرخشی.
+          </p>
+          <p>
+            این پرتره و این صفحه فقط یک یادگاری کوچیکه تا هر وقت بهش نگاه کردی، یادت بیفته چقدر برام ارزشمندی و چقدر خوشحالم که دارمت.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-gold/30 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-serif text-xl font-bold text-ink">تولدت هزار بار مبارک 🤍</p>
+            <p class="text-xs text-inkSoft mt-1">همیشه کنارت، ۱۱ دی</p>
+          </div>
+          <div class="w-12 h-12 shrink-0 rounded-full wax-seal flex items-center justify-center text-goldLight font-serif text-sm font-bold select-none">
+            ۱۱ دی
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. INTERACTIVE SPACE HOLOGRAM SECTION -->
+    <section class="fade-section">
+      <div class="text-center mb-8">
+        <span class="text-xs tracking-widest text-gold font-semibold">سورپرایز کهکشانی</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
+          درخشش تو در کهکشان من
+        </h2>
+        <p class="text-xs sm:text-sm text-inkSoft mt-2">
+          موس یا انگشتت رو روی هولوگرام حرکت بده تا زاویه‌اش تغییر کنه
+        </p>
+      </div>
+
+      <!-- Deep-Space Cosmic Stage Container -->
+      <div
+        id="cosmic-stage"
+        data-mode="nebula"
+        class="cosmic-stage relative overflow-hidden rounded-[2rem] px-4 sm:px-8 pt-8 pb-8 text-slate-100"
+      >
+        <!-- Starfield & Rising Cosmic Dust Canvas -->
+        <canvas id="cosmic-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Futuristic HUD Top Markers -->
+        <div class="relative z-10 flex items-center justify-between text-[11px] sm:text-xs font-mono tracking-wider text-slate-300/80 mb-6 px-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+            <span>ستاره‌ی ۱۱ دی</span>
+          </div>
+          <div dir="ltr" class="opacity-80">NILOUFAR // 11 DEY</div>
+        </div>
+
+        <!-- Hologram 3D Viewport -->
+        <div id="holo-viewport" class="holo-viewport relative z-10 mx-auto flex flex-col items-center justify-end min-h-[370px] sm:min-h-[430px]">
+          <!-- Volumetric Upward Light Beam -->
+          <div class="holo-beam absolute bottom-10 left-1/2 -translate-x-1/2 w-64 sm:w-96 h-72 sm:h-96 pointer-events-none"></div>
+
+          <!-- Rotating 3D Orbital Rings -->
+          <div class="orbital-ring orbital-ring-1 absolute top-[43%] left-1/2 w-60 h-60 sm:w-80 sm:h-80"></div>
+          <div class="orbital-ring orbital-ring-2 absolute top-[43%] left-1/2 w-68 h-68 sm:w-96 sm:h-96"></div>
+
+          <!-- Floating 3D Tiltable Hologram Portrait -->
+          <div id="holo-tilt-wrapper" class="holo-tilt-wrapper relative z-20 mb-14 sm:mb-16">
+            <div class="holo-levitate relative">
+              <!-- Corner HUD Brackets -->
+              <span class="pointer-events-none absolute -top-2.5 -right-2.5 w-4 h-4 border-t-2 border-r-2 border-cyan-300/80 rounded-tr-sm"></span>
+              <span class="pointer-events-none absolute -top-2.5 -left-2.5 w-4 h-4 border-t-2 border-l-2 border-cyan-300/80 rounded-tl-sm"></span>
+              <span class="pointer-events-none absolute -bottom-2.5 -right-2.5 w-4 h-4 border-b-2 border-r-2 border-cyan-300/80 rounded-br-sm"></span>
+              <span class="pointer-events-none absolute -bottom-2.5 -left-2.5 w-4 h-4 border-b-2 border-l-2 border-cyan-300/80 rounded-bl-sm"></span>
+
+              <!-- Glowing Holographic Photo Container -->
+              <div class="holo-frame relative w-52 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden bg-slate-950/70 backdrop-blur-sm">
+                <img
+                  id="holo-photo"
+                  src="1000029932.jpg"
+                  alt="هولوگرام فضایی نیلوفر"
+                  class="holo-img w-full h-full select-none"
+                  draggable="false"
+                />
+                <!-- Graceful Fallback if file is not present in isolated preview -->
+                <div
+                  id="holo-fallback"
+                  class="hidden flex-col items-center justify-center text-center p-6 w-full h-full bg-slate-950/85 text-slate-300"
+                >
+                  <span class="text-3xl mb-2">🌌</span>
+                  <p class="font-serif text-base font-bold text-white mb-1.5">هولوگرام فضایی نیلوفر</p>
+                  <p class="text-[11px] leading-5 opacity-85">
+                    فایل <span dir="ltr" class="font-mono text-purple-300">1000029932.jpg</span> را کنار فایل HTML قرار دهید.
+                  </p>
+                </div>
+                <!-- Scanlines Overlay -->
+                <div class="holo-scanlines absolute inset-0"></div>
+                <!-- Periodic Light Sweep -->
+                <div class="holo-sweep absolute inset-x-0 top-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Futuristic Metallic Projector Base -->
+          <div class="relative z-20 flex flex-col items-center">
+            <div class="projector-lens w-24 sm:w-28 h-3.5 rounded-full -mb-2 z-10"></div>
+            <div class="projector-base relative w-44 sm:w-56 h-10 rounded-[50%] flex items-center justify-center border border-slate-500/40">
+              <div class="w-28 sm:w-36 h-2 rounded-full bg-slate-900/70 border border-slate-600/40"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Projector Controls -->
+        <div class="relative z-20 mt-8 pt-6 border-t border-slate-700/60 flex flex-col items-center gap-4">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              data-holo-mode="cyan"
+              class="holo-mode-btn rounded-full border border-slate-600/70 bg-slate-900/60 px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-cyan-400 transition-all"
+            >
+              کهکشانی آبی
+            </button>
+            <button
+              type="button"
+              data-holo-mode="nebula"
+              class="holo-mode-btn active-mode rounded-full border border-slate-600/70 bg-slate-900/60 px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-purple-400 transition-all"
+            >
+              سحابی بنفش
+            </button>
+            <button
+              type="button"
+              data-holo-mode="starlight"
+              class="holo-mode-btn rounded-full border border-slate-600/70 bg-slate-900/60 px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-amber-300 transition-all"
+            >
+              نور ستاره‌ای
+            </button>
+          </div>
+
+          <button
+            id="holo-power-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-500/60 bg-slate-800/70 px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-100 hover:bg-slate-700/80 transition-all active:scale-95"
+          >
+            <span id="holo-power-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+            <span id="holo-power-label">خاموش کردن پروژکتور</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="pt-6 pb-8 text-center border-t border-gold/25">
+      <p class="text-sm sm:text-base font-medium text-inkSoft">
+        ساخته‌شده با عشق برای نیلوفر
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. AMBIENT FALLING SNOWFLAKES & CELEBRATORY CONFETTI CANVAS
+     * =========================================================================
+     */
+    const ambientCanvas = document.getElementById('ambient-canvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    const snowflakes = [];
+    const confettiParticles = [];
+
+    function resizeAmbientCanvas() {
+      width = ambientCanvas.width = window.innerWidth;
+      height = ambientCanvas.height = window.innerHeight;
+    }
+
+    function initSnowflakes() {
+      snowflakes.length = 0;
+      const count = Math.min(55, Math.max(25, Math.floor(width / 26)));
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.6 + 1.1,
+          speedY: Math.random() * 0.75 + 0.35,
+          speedX: (Math.random() - 0.5) * 0.4,
+          alpha: Math.random() * 0.5 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function triggerConfettiBurst(originX, originY) {
+      const colors = ['#7A2E3A', '#C69C53', '#DFBE82', '#E8A598', '#FFFFFF'];
+      for (let i = 0; i < 60; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 2.2;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          size: Math.random() * 6 + 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          alpha: 1,
+        });
+      }
+    }
+
+    function animateAmbientCanvas() {
+      ambientCtx.clearRect(0, 0, width, height);
+
+      // Draw gentle winter snowflakes
+      for (const flake of snowflakes) {
+        flake.phase += 0.015;
+        flake.y += flake.speedY;
+        flake.x += flake.speedX + Math.sin(flake.phase) * 0.25;
+
+        if (flake.y > height + 10) {
+          flake.y = -10;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width + 10) flake.x = -10;
+        if (flake.x < -10) flake.x = width + 10;
+
+        ambientCtx.beginPath();
+        ambientCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ambientCtx.fillStyle = `rgba(198, 156, 83, ${flake.alpha * 0.65})`;
+        ambientCtx.fill();
+      }
+
+      // Draw celebratory confetti
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.alpha -= 0.012;
+
+        if (p.alpha <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ambientCtx.save();
+        ambientCtx.translate(p.x, p.y);
+        ambientCtx.rotate((p.rotation * Math.PI) / 180);
+        ambientCtx.globalAlpha = Math.max(0, p.alpha);
+        ambientCtx.fillStyle = p.color;
+        ambientCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ambientCtx.restore();
+      }
+
+      requestAnimationFrame(animateAmbientCanvas);
+    }
+
+    /**
+     * =========================================================================
+     * 2. WEB AUDIO API MUSIC-BOX MELODY & CELEBRATORY CHIME
+     * =========================================================================
+     */
+    let audioCtx = null;
+    let isGiftOpened = false;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+
+    const birthdayNotes = [
+      [392.0, 350], [392.0, 220], [440.0, 520], [392.0, 520], [523.25, 520], [493.88, 950],
+      [392.0, 350], [392.0, 220], [440.0, 520], [392.0, 520], [587.33, 520], [523.25, 950],
+      [392.0, 350], [392.0, 220], [783.99, 520], [659.25, 520], [523.25, 520], [493.88, 520], [440.0, 800],
+      [698.46, 350], [698.46, 220], [659.25, 520], [523.25, 520], [587.33, 520], [523.25, 1100],
+    ];
+
+    function ensureAudioContext() {
+      if (!isGiftOpened) return null;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playMusicBoxNote(freq, durationMs, volume = 0.07) {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationMs / 1000 + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + durationMs / 1000 + 0.4);
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function playCelebrationChime() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        setTimeout(() => playMusicBoxNote(freq, 420, 0.065), idx * 95);
+      });
+    }
+
+    function scheduleMelody(index = 0) {
+      if (!isPlayingMusic) return;
+      const [freq, dur] = birthdayNotes[index];
+      playMusicBoxNote(freq, dur);
+      const nextIndex = (index + 1) % birthdayNotes.length;
+      const pause = nextIndex === 0 ? 1500 : dur;
+      melodyTimer = setTimeout(() => scheduleMelody(nextIndex), pause);
+    }
+
+    function startMusic() {
+      if (!isGiftOpened) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      if (!isPlayingMusic) {
+        isPlayingMusic = true;
+        clearTimeout(melodyTimer);
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(() => {
+            if (isPlayingMusic) scheduleMelody(0);
+          }).catch(() => {});
+        } else {
+          scheduleMelody(0);
+        }
+        updateAudioUI();
+      }
+    }
+
+    function stopMusic() {
+      isPlayingMusic = false;
+      clearTimeout(melodyTimer);
+      melodyTimer = null;
+      updateAudioUI();
+    }
+
+    function updateAudioUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (isPlayingMusic) {
+        icon.textContent = '🔊';
+        label.textContent = 'قطع ملودی';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'پخش ملودی';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. WELCOME OVERLAY, INTERACTIVE CANDLES, IMAGE FALLBACKS & FLIP CARDS
+     * =========================================================================
+     */
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    const openGiftBtn = document.getElementById('open-gift-btn');
+    const audioToggleBtn = document.getElementById('audio-toggle');
+
+    openGiftBtn.addEventListener('click', () => {
+      if (isGiftOpened) return;
+      isGiftOpened = true;
+
+      welcomeOverlay.classList.add('hidden-overlay');
+      setTimeout(() => {
+        welcomeOverlay.style.display = 'none';
+      }, 850);
+
+      audioToggleBtn.classList.remove('hidden');
+      audioToggleBtn.classList.add('inline-flex');
+      triggerConfettiBurst(width / 2, height * 0.42);
+      startMusic();
+    });
+
+    audioToggleBtn.addEventListener('click', () => {
+      if (isPlayingMusic) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    // Interactive Candles (Individual + Blow All + Relight)
+    const candleGroups = Array.from(document.querySelectorAll('.candle-group'));
+    const blowAllBtn = document.getElementById('blow-all-btn');
+    const relightBtn = document.getElementById('relight-btn');
+    const wishMessage = document.getElementById('wish-message');
+    let celebrationTriggered = false;
+
+    function checkAllCandlesOut() {
+      const allOut = candleGroups.every((g) => g.classList.contains('is-out'));
+      if (allOut && !celebrationTriggered) {
+        celebrationTriggered = true;
+        wishMessage.classList.remove('opacity-0');
+        wishMessage.classList.add('opacity-100');
+        blowAllBtn.classList.add('hidden');
+        relightBtn.classList.remove('hidden');
+        relightBtn.classList.add('inline-flex');
+
+        const rect = blowAllBtn.parentElement.getBoundingClientRect();
+        triggerConfettiBurst(rect.left + rect.width / 2, Math.max(120, rect.top - 80));
+        playCelebrationChime();
+      }
+    }
+
+    function extinguishCandle(group) {
+      if (group.classList.contains('is-out')) return;
+      group.classList.add('is-out');
+      const smoke = group.querySelector('.smoke-puff');
+      if (smoke) {
+        smoke.classList.remove('smoke-active');
+        void smoke.offsetWidth;
+        smoke.classList.add('smoke-active');
+      }
+      checkAllCandlesOut();
+    }
+
+    candleGroups.forEach((group) => {
+      group.addEventListener('click', () => extinguishCandle(group));
+      group.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          extinguishCandle(group);
+        }
+      });
+    });
+
+    blowAllBtn.addEventListener('click', () => {
+      candleGroups.forEach((group) => extinguishCandle(group));
+    });
+
+    relightBtn.addEventListener('click', () => {
+      celebrationTriggered = false;
+      candleGroups.forEach((group) => {
+        group.classList.remove('is-out');
+        const smoke = group.querySelector('.smoke-puff');
+        if (smoke) smoke.classList.remove('smoke-active');
+      });
+      wishMessage.classList.remove('opacity-100');
+      wishMessage.classList.add('opacity-0');
+      relightBtn.classList.add('hidden');
+      relightBtn.classList.remove('inline-flex');
+      blowAllBtn.classList.remove('hidden');
+    });
+
+    // Graceful Image Fallbacks
+    const portraitImg = document.getElementById('portrait-img');
+    const portraitFallback = document.getElementById('portrait-fallback');
+    portraitImg.addEventListener('error', () => {
+      portraitImg.style.display = 'none';
+      portraitFallback.classList.remove('hidden');
+      portraitFallback.classList.add('flex');
+    });
+
+    const holoPhoto = document.getElementById('holo-photo');
+    const holoFallback = document.getElementById('holo-fallback');
+    holoPhoto.addEventListener('error', () => {
+      holoPhoto.style.display = 'none';
+      holoFallback.classList.remove('hidden');
+      holoFallback.classList.add('flex');
+    });
+
+    // 3D Flip Cards
+    document.querySelectorAll('.flip-card').forEach((card) => {
+      const toggleFlip = () => card.classList.toggle('flipped');
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+    });
+
+    // Safe Scroll Reveal Observer with Fallback
+    function setupScrollReveal() {
+      const elements = document.querySelectorAll('.fade-section, .portrait-reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        elements.forEach((el) => observer.observe(el));
+      } else {
+        elements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Safety fallback: ensure no section stays invisible on any viewport
+      setTimeout(() => {
+        elements.forEach((el) => el.classList.add('is-visible'));
+      }, 2200);
+    }
+
+    /**
+     * =========================================================================
+     * 4. COSMIC SPACE HOLOGRAM (STARFIELD, 3D TILT, MODES & POWER)
+     * =========================================================================
+     */
+    const cosmicStage = document.getElementById('cosmic-stage');
+    const cosmicCanvas = document.getElementById('cosmic-canvas');
+    const cosmicCtx = cosmicCanvas.getContext('2d');
+    const holoViewport = document.getElementById('holo-viewport');
+    const holoTiltWrapper = document.getElementById('holo-tilt-wrapper');
+    const holoModeBtns = document.querySelectorAll('.holo-mode-btn');
+    const holoPowerBtn = document.getElementById('holo-power-btn');
+    const holoPowerDot = document.getElementById('holo-power-dot');
+    const holoPowerLabel = document.getElementById('holo-power-label');
+
+    let cosmicW = 0;
+    let cosmicH = 0;
+    let isProjectorOn = true;
+    const cosmicStars = [];
+    const emitterParticles = [];
+
+    function resizeCosmicCanvas() {
+      if (!cosmicStage) return;
+      cosmicW = cosmicCanvas.width = cosmicStage.clientWidth;
+      cosmicH = cosmicCanvas.height = cosmicStage.clientHeight;
+
+      cosmicStars.length = 0;
+      const starCount = Math.min(95, Math.max(35, Math.floor((cosmicW * cosmicH) / 4200)));
+      for (let i = 0; i < starCount; i++) {
+        cosmicStars.push({
+          x: Math.random() * cosmicW,
+          y: Math.random() * cosmicH,
+          r: Math.random() * 1.5 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          twinkleSpeed: Math.random() * 0.03 + 0.01,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      emitterParticles.length = 0;
+      for (let i = 0; i < 28; i++) {
+        emitterParticles.push(createEmitterParticle(true));
+      }
+    }
+
+    function createEmitterParticle(randomY = false) {
+      const spread = Math.min(220, cosmicW * 0.42);
+      return {
+        x: cosmicW / 2 + (Math.random() - 0.5) * spread,
+        y: randomY ? cosmicH * (0.2 + Math.random() * 0.6) : cosmicH * 0.78,
+        vy: -(Math.random() * 0.8 + 0.35),
+        vx: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 2 + 0.8,
+        alpha: Math.random() * 0.75 + 0.2,
+      };
+    }
+
+    function getCosmicAccentRGB() {
+      const mode = cosmicStage.getAttribute('data-mode');
+      if (mode === 'nebula') return '192, 132, 252';
+      if (mode === 'starlight') return '253, 230, 138';
+      return '56, 189, 248';
+    }
+
+    function animateCosmicCanvas() {
+      cosmicCtx.clearRect(0, 0, cosmicW, cosmicH);
+
+      for (const s of cosmicStars) {
+        s.phase += s.twinkleSpeed;
+        const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+        cosmicCtx.beginPath();
+        cosmicCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cosmicCtx.fillStyle = `rgba(255, 255, 255, ${a})`;
+        cosmicCtx.fill();
+      }
+
+      if (isProjectorOn) {
+        const rgb = getCosmicAccentRGB();
+        for (let i = 0; i < emitterParticles.length; i++) {
+          const p = emitterParticles[i];
+          p.y += p.vy;
+          p.x += p.vx;
+          p.alpha -= 0.003;
+
+          if (p.y < cosmicH * 0.12 || p.alpha <= 0) {
+            emitterParticles[i] = createEmitterParticle(false);
+            continue;
+          }
+
+          cosmicCtx.beginPath();
+          cosmicCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          cosmicCtx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+          cosmicCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(animateCosmicCanvas);
+    }
+
+    // Interactive 3D Tilt (Mouse & Non-Blocking Touch)
+    function applyHoloTilt(clientX, clientY) {
+      if (!isProjectorOn) return;
+      const rect = holoViewport.getBoundingClientRect();
+      const relX = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+      const relY = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+      const rotateY = relX * 26;
+      const rotateX = -relY * 20;
+      holoTiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    }
+
+    function resetHoloTilt() {
+      holoTiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
+
+    holoViewport.addEventListener('mousemove', (e) => applyHoloTilt(e.clientX, e.clientY));
+    holoViewport.addEventListener('mouseleave', resetHoloTilt);
+    holoViewport.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length > 0) {
+          applyHoloTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+    holoViewport.addEventListener('touchend', resetHoloTilt);
+
+    // Hologram Mode Switcher
+    holoModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-holo-mode');
+        cosmicStage.setAttribute('data-mode', mode);
+        holoModeBtns.forEach((b) => b.classList.remove('active-mode'));
+        btn.classList.add('active-mode');
+      });
+    });
+
+    // Projector Power Toggle
+    holoPowerBtn.addEventListener('click', () => {
+      isProjectorOn = !isProjectorOn;
+      if (isProjectorOn) {
+        cosmicStage.classList.remove('projector-off');
+        holoPowerDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        holoPowerLabel.textContent = 'خاموش کردن پروژکتور';
+      } else {
+        cosmicStage.classList.add('projector-off');
+        holoPowerDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]';
+        holoPowerLabel.textContent = 'روشن کردن پروژکتور';
+        resetHoloTilt();
+      }
+    });
+
+    // Initialize everything on window load
+    window.onload = function () {
+      resizeAmbientCanvas();
+      initSnowflakes();
+      animateAmbientCanvas();
+      setupScrollReveal();
+      resizeCosmicCanvas();
+      animateCosmicCanvas();
+    };
+
+    window.addEventListener('resize', () => {
+      resizeAmbientCanvas();
+      initSnowflakes();
+      resizeCosmicCanvas();
+    });
+  </script>
+</body>
+</html>
